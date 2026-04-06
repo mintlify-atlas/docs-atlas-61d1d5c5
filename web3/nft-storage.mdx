@@ -1,0 +1,102 @@
+---
+title: 'NFT storage'
+description: 'How dBeats stores beat audio and cover art on IPFS and Filecoin using NFT.Storage.'
+---
+
+dBeats uses [NFT.Storage](https://nft.storage) to permanently store beat assets before minting. When you upload a beat, the MP3 audio file and PNG cover art are pinned to IPFS and backed by Filecoin, and a metadata JSON file is generated for use as the token URI.
+
+<Note>
+  The NFT.Storage API key is configured in `NFT-creation/scripts/store-asset.mjs`. If you are self-hosting, replace the hardcoded key in that file with your own API key from [nft.storage](https://nft.storage).
+</Note>
+
+## How it works
+
+<Steps>
+  <Step title="Upload assets">
+    The `storeAsset()` function sends the MP3 and PNG files to NFT.Storage along with the beat's title and description.
+  </Step>
+  <Step title="Generate metadata">
+    NFT.Storage stores both files on IPFS and returns a metadata URL pointing to a JSON object that references them.
+  </Step>
+  <Step title="Mint the NFT">
+    The returned `ipfs://` metadata URL is passed to `safeMint()` as the token URI, permanently linking the on-chain token to its off-chain assets.
+  </Step>
+</Steps>
+
+## `storeAsset` function
+
+```javascript store-asset.mjs
+import { NFTStorage, File } from "nft.storage";
+
+async function storeasset(mp3File, pngFile, title, description) {
+  const client = new NFTStorage({ token: API_KEY });
+  const metadata = await client.store({
+    name: title,
+    description: description,
+    image: new File([mp3File], "filename.mp3"),
+    audio: new File([pngFile], "filename.png"),
+  });
+  console.log("Metadata stored on Filecoin and IPFS with URL:", metadata.url);
+  return metadata;
+}
+
+export async function storeAsset(mp3File, pngFile, title, description) {
+  try {
+    const data = await storeasset(mp3File, pngFile, title, description);
+    return data;
+  } catch (error) {
+    console.error(error);
+  }
+}
+```
+
+### Parameters
+
+<ParamField path="mp3File" type="Buffer | Uint8Array" required>
+  The raw binary content of the beat's MP3 audio file.
+</ParamField>
+
+<ParamField path="pngFile" type="Buffer | Uint8Array" required>
+  The raw binary content of the beat's PNG cover art image.
+</ParamField>
+
+<ParamField path="title" type="string" required>
+  The name of the beat. Stored as the `name` field in the metadata JSON.
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  A description of the beat. Stored as the `description` field in the metadata JSON.
+</ParamField>
+
+### Return value
+
+`storeAsset()` returns a metadata object. The key property is `metadata.url`, an `ipfs://` URI pointing to the generated metadata JSON:
+
+```
+ipfs://bafyreibue5zps7ecuqjwd5izzwhhxg4hcloagbdwxiqao2v4i7dvlsim4i/metadata.json
+```
+
+This URI is used directly as the `uri` argument when calling [`safeMint`](/web3/smart-contract#safemint) on the DBeats contract.
+
+## Metadata structure
+
+The metadata JSON stored on IPFS follows this structure:
+
+```json metadata.json
+{
+  "name": "Beat title",
+  "description": "Beat description",
+  "image": "ipfs://<CID>/filename.mp3",
+  "audio": "ipfs://<CID>/filename.png"
+}
+```
+
+Note that NFT.Storage maps the `image` field to the audio file and `audio` to the cover art PNG, matching the argument order used in `client.store()`.
+
+## Permanent storage
+
+Content uploaded via NFT.Storage is pinned to IPFS and stored on Filecoin. This means beat assets are not dependent on any single server remaining online.
+
+<Tip>
+  IPFS CIDs are content-addressed — the CID is derived from the file's contents, so it never changes. The same audio file will always produce the same CID, regardless of when or where it is uploaded.
+</Tip>

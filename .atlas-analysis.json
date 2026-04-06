@@ -1,0 +1,68 @@
+{
+  "projectType": "saas",
+  "projectName": "dBeats",
+  "projectDescription": "A web3 DJ suite and NFT marketplace where DJs can discover, mint, and trade music beats as ERC-721 tokens on the blockchain.",
+  "theme": "luma",
+  "primaryColor": "#7C3AED",
+  "lightColor": "#A78BFA",
+  "darkColor": "#4C1D95",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "getting-started/quickstart", "getting-started/authentication"]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/dashboard",
+              "features/soundboard",
+              "features/marketplace",
+              "features/mint-nft",
+              "features/community"
+            ]
+          },
+          {
+            "group": "Web3 Integration",
+            "pages": [
+              "web3/smart-contract",
+              "web3/nft-storage",
+              "web3/lens-protocol",
+              "web3/networks"
+            ]
+          },
+          {
+            "group": "Self-Hosting",
+            "pages": [
+              "self-hosting/setup",
+              "self-hosting/environment-variables",
+              "self-hosting/deployment"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "ERC-721 NFT minting for music beats and sound packs",
+    "Beats marketplace for buying and selling music NFTs with ETH",
+    "Interactive soundboard for DJs to preview and trigger sounds",
+    "Community feed powered by Lens Protocol for social discovery",
+    "Worldcoin authentication for privacy-preserving identity verification",
+    "IPFS/Filecoin storage via NFT.Storage for decentralized asset hosting",
+    "QuickNode SDK integration for reading NFT collections on-chain",
+    "Multi-network support: Polygon, Polygon Mumbai, Scroll Sepolia, zkEVM"
+  ],
+  "publicApiSurface": [
+    "storeAsset(mp3File, pngFile, title, description) — stores beat assets on IPFS via NFT.Storage",
+    "deployContract() — deploys the DBeats ERC-721 contract via Hardhat",
+    "mintNFT(metaData) — mints a new beat NFT to the owner's address",
+    "DBeats.safeMint(address to, uint256 tokenId, string memory uri) — Solidity contract mint function",
+    "DBeats.tokenURI(uint256 tokenId) — returns the IPFS metadata URI for a token",
+    "GET /api/auth/signin — Worldcoin OAuth sign-in endpoint (NextAuth)",
+    "qn_fetchNFTsByCollection({ collection, perPage }) — QuickNode SDK NFT collection query"
+  ]
+}

@@ -1,0 +1,41 @@
+---
+title: "Environment variables"
+description: "Required and optional environment variables for running dBeats."
+---
+
+Create a `.env.local` file in the project root and populate it with the variables below before starting the app.
+
+<Warning>
+  Never commit private keys or secrets to version control. Add `.env.local` to your `.gitignore` file and use your hosting provider's secret management for production deployments.
+</Warning>
+
+## Variables
+
+| Variable | Required | Description |
+|---|---|---|
+| `WLD_CLIENT_ID` | Yes | Worldcoin OAuth client ID from the [Worldcoin Developer Portal](https://developer.worldcoin.org). |
+| `WLD_CLIENT_SECRET` | Yes | Worldcoin OAuth client secret. |
+| `NEXTAUTH_SECRET` | Yes | Random secret string used by NextAuth to encrypt session tokens. Generate one with `openssl rand -base64 32`. |
+| `NEXTAUTH_URL` | Yes | Base URL of your app (e.g., `http://localhost:3000` for local development). |
+| `PRIVATE_KEY` | Yes (for minting) | Ethereum private key for the contract owner wallet used to deploy contracts and mint NFTs. |
+| `NFT_STORAGE_API_KEY` | Yes (for minting) | API key from [nft.storage](https://nft.storage). Note: in the default source code this is hardcoded in `NFT-creation/scripts/store-asset.mjs` — replace it with your own key. |
+| `QUICKNODE_ENDPOINT_URL` | Optional | QuickNode RPC endpoint URL. Required for on-chain NFT queries. Must have the **nftTokenV2** add-on enabled. |
+
+## Example `.env.local`
+
+```bash
+# Worldcoin authentication
+WLD_CLIENT_ID=your_worldcoin_client_id
+WLD_CLIENT_SECRET=your_worldcoin_client_secret
+
+# NextAuth
+NEXTAUTH_SECRET=replace_with_a_random_secret_string
+NEXTAUTH_URL=http://localhost:3000
+
+# NFT minting
+PRIVATE_KEY=your_ethereum_private_key
+NFT_STORAGE_API_KEY=your_nft_storage_api_key
+
+# QuickNode (optional)
+QUICKNODE_ENDPOINT_URL=https://your-endpoint.quiknode.pro/your-key/
+```

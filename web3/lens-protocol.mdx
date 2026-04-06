@@ -1,0 +1,40 @@
+---
+title: 'Lens Protocol'
+description: 'How dBeats integrates Lens Protocol to power the decentralized community feed.'
+---
+
+The dBeats Community section uses [Lens Protocol](https://lens.xyz) to display a social feed of music-related publications. Lens provides a decentralized social graph, meaning posts, profiles, and follows are stored on-chain rather than in a centralized database.
+
+<Note>
+  Lens Protocol is a decentralized social graph built on Polygon. All social data — profiles, publications, and connections — is owned by users and lives on-chain.
+</Note>
+
+## Networks
+
+The community feed uses Lens Protocol on Polygon-compatible networks:
+
+| Environment | Chain |
+|---|---|
+| Development | Polygon Mumbai |
+| Production | Polygon Mainnet |
+
+Connect a browser wallet (such as MetaMask) before interacting with the community. dBeats supports any injected wallet via the standard browser wallet interface.
+
+## Community feed
+
+The feed queries Lens for publications tagged with the keyword `"music"`, returning up to 20 results at a time.
+
+Each publication in the feed displays the following data from the Lens profile and post:
+
+| Field | Source |
+|---|---|
+| Profile name | `profile.name` |
+| Handle | `profile.handle` |
+| Bio | `profile.bio` |
+| Post title | `publication.metadata.name` |
+| Description | `publication.metadata.description` |
+| Media | `publication.metadata.media` |
+
+## Browsing the feed
+
+The community feed is read-only. Anyone can browse Lens Protocol publications without connecting a wallet. Posts load automatically when you visit the Community page.

@@ -1,0 +1,81 @@
+---
+title: "Setup"
+description: "Run dBeats locally from source code."
+---
+
+Get dBeats running on your machine for local development or self-hosted production use.
+
+## Prerequisites
+
+- **Node.js 18+** — [nodejs.org](https://nodejs.org)
+- **npm** (bundled with Node.js) or **yarn**
+- **MetaMask** or another Web3-compatible browser wallet
+
+<Note>
+  You need a Worldcoin developer account to enable authentication. Create one at the [Worldcoin Developer Portal](https://developer.worldcoin.org) and register an application to obtain your `WLD_CLIENT_ID` and `WLD_CLIENT_SECRET`.
+</Note>
+
+## Local setup
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/pane2004/dbeats.git
+    cd dbeats
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    <CodeGroup>
+
+    ```bash npm
+    npm install
+    ```
+
+    ```bash yarn
+    yarn install
+    ```
+
+    </CodeGroup>
+  </Step>
+
+  <Step title="Configure environment variables">
+    Create a `.env.local` file in the project root and add the required variables. See [Environment variables](/self-hosting/environment-variables) for the full list.
+  </Step>
+
+  <Step title="Start the development server">
+    <CodeGroup>
+
+    ```bash npm
+    npm run dev
+    ```
+
+    ```bash yarn
+    yarn dev
+    ```
+
+    </CodeGroup>
+
+    Open [http://localhost:3000](http://localhost:3000) in your browser.
+  </Step>
+</Steps>
+
+## Production build
+
+To build and run dBeats for production on any Node.js host:
+
+<CodeGroup>
+
+```bash npm
+npm run build
+npm start
+```
+
+```bash yarn
+yarn build
+yarn start
+```
+
+</CodeGroup>
+
+The app will start on port 3000 by default. Set `NEXTAUTH_URL` to your public URL before building for production.

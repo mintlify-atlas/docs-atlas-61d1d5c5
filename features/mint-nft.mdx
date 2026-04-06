@@ -1,0 +1,53 @@
+---
+title: Mint an NFT
+description: Upload your original beat and cover art to mint a new music NFT on dBeats.
+---
+
+Minting turns your original beat into an ERC-721 NFT stored on IPFS. The mint form uploads your audio and cover art to IPFS, deploys an ERC-721 contract, and mints the token to your connected wallet.
+
+<Warning>
+  Minting requires a connected Web3 wallet and will incur gas fees. Make sure your wallet has enough ETH to cover the transaction before you begin.
+</Warning>
+
+## What you'll need
+
+- Your beat as an **MP3 file**
+- Cover artwork as a **PNG file**
+- A title and description for your NFT
+
+<Note>
+  Only MP3 is accepted for audio and PNG for cover art. Other file formats are not supported.
+</Note>
+
+## Minting your beat
+
+<Steps>
+  <Step title="Navigate to Mint">
+    Click **Mint** in the main navigation to open the upload form.
+  </Step>
+  <Step title="Add a title">
+    Enter a name for your beat in the **Title** field. This becomes the NFT's on-chain name.
+  </Step>
+  <Step title="Write a description">
+    Fill in the **Description** field. Describe your beat's style, BPM, key, or intended use to help buyers find it.
+  </Step>
+  <Step title="Upload your MP3">
+    Click the MP3 upload field and select your audio file. This is the audio buyers will preview and receive.
+  </Step>
+  <Step title="Upload your cover art">
+    Click the PNG upload field and select your cover image. This displays as the beat card's artwork in the marketplace.
+  </Step>
+  <Step title="Submit">
+    Click **Submit**. dBeats will upload your files to IPFS via NFT.Storage, deploy an ERC-721 smart contract, and mint your NFT. Confirm any wallet prompts that appear.
+  </Step>
+</Steps>
+
+## What happens behind the scenes
+
+When you submit the mint form, dBeats completes three steps automatically:
+
+1. **IPFS upload** — your MP3 and PNG are stored on IPFS using NFT.Storage, giving them permanent, decentralized URLs
+2. **Contract deployment** — a new ERC-721 smart contract is deployed to the blockchain for your NFT
+3. **Minting** — the NFT is minted and assigned to your connected wallet address
+
+Once complete, your beat NFT is minted to your connected wallet.

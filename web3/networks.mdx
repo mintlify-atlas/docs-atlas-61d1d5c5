@@ -1,0 +1,69 @@
+---
+title: 'Networks'
+description: 'The blockchain networks dBeats uses for contract deployment, the NFT marketplace, and the community.'
+---
+
+dBeats operates across several EVM-compatible networks, each serving a distinct role. Smart contract deployment targets zkEVM and Scroll testnets, while the marketplace and community run on Polygon.
+
+## Supported networks
+
+| Network | Use | RPC |
+|---|---|---|
+| Polygon Mainnet | Production marketplace and community | wagmi `publicProvider` |
+| Polygon Mumbai | Development/testnet for community (Lens Protocol) | wagmi `publicProvider` |
+| zkEVM Testnet | Smart contract deployment (testnet) | `https://rpc.public.zkevm-test.net` |
+| Scroll Sepolia | Alternative deployment target | `https://sepolia-rpc.scroll.io/` |
+
+## Contract deployment
+
+Hardhat is configured with two deployment targets: zkEVM testnet and Scroll Sepolia.
+
+```javascript hardhat.config.js
+module.exports = {
+  defaultNetwork: "polygonzkEVM",
+  networks: {
+    hardhat: {},
+    zkEVM: {
+      url: "https://rpc.public.zkevm-test.net",
+      accounts: [PRIVATE_KEY],
+    },
+    scrollSepolia: {
+      url: "https://sepolia-rpc.scroll.io/",
+      accounts: [PRIVATE_KEY],
+    },
+  },
+  solidity: {
+    version: "0.8.12",
+    settings: {
+      optimizer: { enabled: true, runs: 200 },
+    },
+  },
+};
+```
+
+<Warning>
+  The default Hardhat network is set to `polygonzkEVM`. Running `npx hardhat run` without specifying `--network` will deploy to zkEVM testnet by default. Always pass the `--network` flag explicitly to deploy to a specific target.
+</Warning>
+
+To deploy to a specific network:
+
+```bash
+npx hardhat run scripts/deploy.js --network zkEVM
+npx hardhat run scripts/deploy.js --network scrollSepolia
+```
+
+## Deployed contract
+
+The DBeats NFT contract is deployed at:
+
+```
+0x95F1819B6a1DEf7b9e55603986c4999495d7b267
+```
+
+See the [smart contract](/web3/smart-contract) page for the full contract interface and ABI details.
+
+## Polygon and Lens Protocol
+
+The community feed runs on Polygon via Lens Protocol. The wagmi `publicProvider` is used for both Polygon mainnet and Mumbai, so no custom RPC URL is required for those chains.
+
+For details on how Polygon networks are configured for the community, see [Lens Protocol](/web3/lens-protocol).

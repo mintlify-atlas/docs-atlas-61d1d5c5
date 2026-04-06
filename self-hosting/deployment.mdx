@@ -1,0 +1,78 @@
+---
+title: "Deployment"
+description: "Deploy dBeats to production and deploy the NFT smart contracts."
+---
+
+## Vercel (recommended)
+
+Vercel is the recommended platform for deploying Next.js apps. It handles builds, previews, and edge functions with zero configuration.
+
+<Steps>
+  <Step title="Push your code to GitHub">
+    Make sure your latest changes are pushed to the `main` branch (or whichever branch you want to deploy from) on GitHub.
+  </Step>
+
+  <Step title="Import the project in Vercel">
+    Go to [vercel.com/new](https://vercel.com/new), sign in, and click **Add New Project**. Select your dBeats repository from the list.
+  </Step>
+
+  <Step title="Add environment variables">
+    Before deploying, expand the **Environment Variables** section and add all required variables from your `.env.local` file. See [Environment variables](/self-hosting/environment-variables) for the full list.
+
+    <Tip>
+      Vercel lets you set separate values for **Production**, **Preview**, and **Development** environments. Use this to keep your production credentials isolated from preview deployments.
+    </Tip>
+  </Step>
+
+  <Step title="Deploy">
+    Click **Deploy**. Vercel builds your app and provides a public URL. Set `NEXTAUTH_URL` to this URL in your Vercel environment variable settings, then redeploy.
+  </Step>
+</Steps>
+
+## Manual deployment
+
+To deploy on any Node.js host (VPS, bare metal, Docker, etc.):
+
+```bash
+npm run build
+npm start
+```
+
+Set all required [environment variables](/self-hosting/environment-variables) on the host before running `npm start`. The app listens on port 3000 by default. Use a reverse proxy such as nginx to serve it on port 80/443.
+
+## Smart contract deployment
+
+dBeats uses EVM-compatible smart contracts for NFT minting. Deploy them with Hardhat.
+
+<Warning>
+  The default Hardhat network is `polygonzkEVM` (zkEVM testnet). Make sure your wallet has testnet funds and that `PRIVATE_KEY` is set in your environment before running the deploy script.
+</Warning>
+
+### Available networks
+
+| Network | Hardhat config key |
+|---|---|
+| Polygon zkEVM testnet | `zkEVM` |
+| Scroll Sepolia testnet | `scrollSepolia` |
+
+### Deploy the contract
+
+```bash
+npx hardhat run scripts/deploy-contract.mjs --network zkEVM
+```
+
+To deploy to Scroll Sepolia instead:
+
+```bash
+npx hardhat run scripts/deploy-contract.mjs --network scrollSepolia
+```
+
+### Update the contract address
+
+After deployment, Hardhat outputs the deployed contract address. Update `CONTRACT_ADDRESS` in `mint-nft.mjs` with the new address:
+
+```javascript
+const CONTRACT_ADDRESS = "0xYourNewContractAddress";
+```
+
+Commit this change before running any minting scripts or deploying the app.

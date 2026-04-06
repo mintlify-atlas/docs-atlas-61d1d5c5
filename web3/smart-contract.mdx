@@ -1,0 +1,131 @@
+---
+title: 'Smart contract'
+description: 'The DBeats ERC-721 smart contract for minting and managing beat NFTs on-chain.'
+---
+
+The `DBeats` contract is an ERC-721 NFT contract that powers the dBeats marketplace. Each token represents a unique beat, with metadata stored on IPFS.
+
+- **Contract name:** `DBeats`
+- **Token symbol:** `dbtz`
+- **Deployed at:** `0x95F1819B6a1DEf7b9e55603986c4999495d7b267`
+
+## Inherited standards
+
+The contract extends the following OpenZeppelin contracts:
+
+| Contract | Purpose |
+|---|---|
+| `ERC721` | Core non-fungible token standard |
+| `ERC721Enumerable` | On-chain enumeration of all tokens and tokens owned by an address |
+| `ERC721URIStorage` | Per-token IPFS metadata URIs |
+| `ERC721Burnable` | Allows token holders to destroy their tokens |
+| `Ownable` | Restricts minting to the contract owner |
+
+## Contract source
+
+```solidity NFT.sol
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.9;
+
+import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
+import "@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol";
+import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
+import "@openzeppelin/contracts/token/ERC721/extensions/ERC721Burnable.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+contract DBeats is ERC721, ERC721Enumerable, ERC721URIStorage, ERC721Burnable, Ownable {
+    constructor() ERC721("dBeats", "dbtz") {}
+
+    function safeMint(address to, uint256 tokenId, string memory uri)
+        public
+        onlyOwner
+    {
+        _safeMint(to, tokenId);
+        _setTokenURI(tokenId, uri);
+    }
+
+    function _beforeTokenTransfer(address from, address to, uint256 tokenId, uint256 batchSize)
+        internal
+        override(ERC721, ERC721Enumerable)
+    {
+        super._beforeTokenTransfer(from, to, tokenId, batchSize);
+    }
+
+    function _burn(uint256 tokenId) internal override(ERC721, ERC721URIStorage) {
+        super._burn(tokenId);
+    }
+
+    function tokenURI(uint256 tokenId)
+        public
+        view
+        override(ERC721, ERC721URIStorage)
+        returns (string memory)
+    {
+        return super.tokenURI(tokenId);
+    }
+
+    function supportsInterface(bytes4 interfaceId)
+        public
+        view
+        override(ERC721, ERC721Enumerable, ERC721URIStorage)
+        returns (bool)
+    {
+        return super.supportsInterface(interfaceId);
+    }
+}
+```
+
+## Key functions
+
+### `safeMint`
+
+Mints a new beat NFT and assigns it an IPFS metadata URI.
+
+<Note>
+  Only the contract owner can call `safeMint`. Minting is triggered by the dBeats platform after a beat is uploaded and its metadata is stored on IPFS.
+</Note>
+
+<ParamField path="to" type="address" required>
+  The wallet address that will receive the newly minted token.
+</ParamField>
+
+<ParamField path="tokenId" type="uint256" required>
+  A unique integer identifier for the token. Must not already be in use.
+</ParamField>
+
+<ParamField path="uri" type="string" required>
+  The IPFS URI pointing to the token's metadata JSON, for example `ipfs://bafyrei.../metadata.json`.
+</ParamField>
+
+### `tokenURI`
+
+Returns the IPFS metadata URI associated with a token. This URI resolves to a JSON object containing the beat's name, description, audio file, and cover art.
+
+<ParamField path="tokenId" type="uint256" required>
+  The ID of the token to look up. Reverts if the token does not exist.
+</ParamField>
+
+**Returns:** A string in the form `ipfs://<CID>/metadata.json`.
+
+### `burn`
+
+Permanently destroys a token. Inherited from `ERC721Burnable`. Only the token owner or an approved operator can call this function.
+
+<ParamField path="tokenId" type="uint256" required>
+  The ID of the token to burn.
+</ParamField>
+
+## Metadata format
+
+Token metadata is a JSON file stored on IPFS. The `tokenURI` function returns an `ipfs://` URI that resolves to this structure:
+
+```json metadata.json
+{
+  "name": "Beat title",
+  "description": "Beat description",
+  "image": "ipfs://<CID>/filename.mp3",
+  "audio": "ipfs://<CID>/filename.png"
+}
+```
+
+The `image` field holds the audio file and `audio` holds the cover art, matching the field mapping used in the [NFT storage](/web3/nft-storage) upload step.
